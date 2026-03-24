@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecteur Audio - Mon Lecteur</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 30% 20%, #3b82f6 0%, #1e40af 48%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            border-radius: 16px;
+            width: min(500px, 100%);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+            color: #f1f5f9;
+        }
+
+        .cover {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .audio-wrapper {
+            margin-top: 1rem;
+        }
+
+        audio {
+            width: 100%;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.9);
+            outline: none;
+        }
+
+        .info {
+            color: #dbeafe;
+            margin-top: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-group {
+            margin-top: 1.4rem;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem;
+            background-color: rgba(59, 130, 246, 0.9);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.17s ease, box-shadow 0.17s ease, background-color 0.17s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.35);
+            background-color: #60a5fa;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.2rem;
+            }
+
+            .cover {
+                width: 180px;
+                height: 180px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container" aria-label="Lecteur audio en ligne">
+        <h1>Lecteur en ligne</h1>
+
+        <img class="cover" src="image/Monkey_D.Luffy" alt="Portrait de Monkey D. Luffy"
+            onerror="this.src='https://via.placeholder.com/220?text=Image+Indisponible'" />
+
+        <div class="audio-wrapper">
+            <audio controls preload="metadata" aria-label="Contrôles du lecteur audio">
+                <source src="audio/7 Vie [PrUxszQYn8E] (1).mp3" type="audio/mpeg">
+                Votre navigateur ne supporte pas l'élément audio.
+            </audio>
+            <p class="info">Fichier audio : "7 Vie" - artiste non défini</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn" onclick="document.querySelector('audio').play();" type="button">Play</button>
+            <button class="btn" onclick="document.querySelector('audio').pause();" type="button">Pause</button>
+            <button class="btn"
+                onclick="document.querySelector('audio').currentTime = 0; document.querySelector('audio').pause();"
+                type="button">Recommencer</button>
+        </div>
+    </main>
+</body>
+
+</html>
